@@ -1,0 +1,29 @@
+/* 设计令牌：不导入 tailwindcss，仅定义变量 */
+@theme {
+    --color-brand-50:  #e8fbfb;
+    --color-brand-100: #c7f5f5;
+    --color-brand-200: #9ceeee;
+    --color-brand-300: #5fe2e3;
+    --color-brand-400: #2ed4d5;
+    --color-brand-500: #1FCCCD;
+    --color-brand-600: #149a9b;
+    --color-brand-700: #157b7c;
+    --color-brand-800: #166062;
+    --color-brand-900: #164f51;
+
+    --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto,
+    'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+    sans-serif;
+    --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo,
+    Monaco, Consolas, 'Liberation Mono', monospace;
+}
+
+:root {
+    --bg:        #F8F9FA;
+    --surface:   #FFFFFF;
+    --fg:        #111827;
+    --fg-muted:  #6B7280;
+    --divider:   #E5E7EB;
+    --code-bg:   #F6F8FA;
+    --code-fg:   #24292F;
+}

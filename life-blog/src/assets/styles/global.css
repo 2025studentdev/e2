@@ -1,0 +1,167 @@
+/* ── 导入顺序：tailwindcss → fontsource → theme.css（必须连续在最前）── */
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
+@import "./theme.css";
+
+/* typography 打底 */
+@plugin "@tailwindcss/typography";
+
+/* 显式扫描源 */
+@source "../components";
+@source "../layouts";
+@source "../pages";
+
+/* ── 全局 ── */
+html {
+    background: var(--bg);
+    color: var(--fg);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+::selection {
+    background: var(--color-brand-500);
+    color: #000;
+}
+
+/* ── .prose 变量映射 ── */
+.prose {
+    --tw-prose-body: var(--fg);
+    --tw-prose-headings: var(--fg);
+    --tw-prose-lead: var(--fg-muted);
+    --tw-prose-links: var(--fg);
+    --tw-prose-bold: var(--fg);
+    --tw-prose-counters: var(--fg-muted);
+    --tw-prose-bullets: var(--fg-muted);
+    --tw-prose-hr: var(--divider);
+    --tw-prose-quotes: var(--fg);
+    --tw-prose-quote-borders: var(--color-brand-500);
+    --tw-prose-captions: var(--fg-muted);
+    --tw-prose-code: var(--code-fg);
+    --tw-prose-pre-code: var(--code-fg);
+    --tw-prose-pre-bg: var(--code-bg);
+    --tw-prose-th-borders: var(--divider);
+    --tw-prose-td-borders: var(--divider);
+    max-width: none;
+}
+
+/* UL：圆点换成 6×2px 短横线 */
+.prose ul > li::marker {
+    content: "–  ";
+    color: var(--fg-muted);
+}
+
+/* OL：等宽数字 */
+.prose ol > li::marker {
+    font-family: var(--font-mono);
+    color: var(--fg-muted);
+}
+
+/* blockquote：无边框，左侧 3px 品牌色 + 极淡青底 */
+.prose blockquote {
+    font-style: normal;
+    border-left: 3px solid var(--color-brand-500);
+    background: color-mix(in srgb, var(--color-brand-500) 6%, transparent);
+    padding: 0.75em 1em;
+    quotes: none;
+    border-radius: 0 6px 6px 0;
+}
+.prose blockquote p:first-of-type::before,
+.prose blockquote p:last-of-type::after {
+    content: none;
+}
+
+/* 表格：无外边框，仅行间 1px 底边，表头极淡灰底 */
+.prose table {
+    width: 100%;
+    border: 0;
+    border-collapse: collapse;
+    font-size: 0.9em;
+}
+.prose thead {
+    background: #F3F4F6;
+    border: 0;
+}
+.prose thead th {
+    border: 0;
+    border-bottom: 1px solid var(--divider);
+    padding: 0.5em 0.75em;
+    text-align: left;
+    font-weight: 600;
+}
+.prose tbody td {
+    border: 0;
+    border-bottom: 1px solid var(--divider);
+    padding: 0.5em 0.75em;
+}
+.prose tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+/* hr：渐变隐没细线 */
+.prose hr {
+    border: 0;
+    height: 1px;
+    background: linear-gradient(
+            to right,
+            transparent,
+            var(--divider) 20%,
+            var(--divider) 80%,
+            transparent
+    );
+    margin: 2.5em 0;
+}
+
+/* img：居中、8px 圆角、微弱阴影 */
+.prose img {
+    display: block;
+    margin-inline: auto;
+    border-radius: 8px;
+    box-shadow:
+            0 1px 2px rgba(0, 0, 0, 0.04),
+            0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+/* a：1px 下划线，hover 变品牌色 */
+.prose a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--divider);
+    transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+.prose a:hover {
+    color: var(--color-brand-500);
+    text-decoration-color: var(--color-brand-500);
+}
+
+/* 代码块 */
+.prose pre {
+    background: var(--code-bg);
+    color: var(--code-fg);
+    border-radius: 8px;
+    padding: 1em 1.25em;
+    overflow-x: auto;
+    font-size: 0.85em;
+    line-height: 1.7;
+}
+.prose pre code {
+    background: transparent;
+    padding: 0;
+    font-size: inherit;
+    color: inherit;
+    font-family: var(--font-mono);
+}
+.prose :not(pre) > code {
+    background: var(--code-bg);
+    color: var(--code-fg);
+    padding: 0.15em 0.35em;
+    border-radius: 4px;
+    font-size: 0.875em;
+    font-family: var(--font-mono);
+}
+.prose :not(pre) > code::before,
+.prose :not(pre) > code::after {
+    content: none;
+}
