@@ -1,367 +1,184 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1.0">
-    <title>404 · 晴天</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 · 页面走丢了</title>
     <style>
+        :root{
+            --fg:#1a1a1a;
+            --muted:#8a8a8a;
+            --line:#e6e6e6;
+            --bg:#fdfdfc;
+        }
         *{margin:0;padding:0;box-sizing:border-box}
-        html,body{min-height:100%}
+        html,body{height:100%}
         body{
-            display:flex;align-items:center;justify-content:center;
-            padding:48px 24px;
-            background:#0f0f0f;
-            color:#eaeaea;
+            background:var(--bg);
+            color:var(--fg);
             font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
             -webkit-font-smoothing:antialiased;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding:48px 24px;
+            line-height:1.8;
         }
-
-        .page{
-            width:100%;max-width:880px;
-            display:flex;align-items:center;justify-content:space-between;
-            gap:clamp(32px,6vw,80px);
+        main{
+            max-width:560px;
+            width:100%;
+            animation:rise .7s cubic-bezier(.2,.8,.2,1) both;
         }
-
-        /* ——— 左：404 ——— */
-        .left{flex:1 1 0;min-width:0}
-
-        .eyebrow{
-            font-size:10px;font-weight:500;
-            letter-spacing:3px;
-            color:#5a5a5a;
-            text-transform:uppercase;
-            margin-bottom:20px;
-            padding-left:2px;
+        @keyframes rise{
+            from{opacity:0;transform:translateY(14px)}
+            to{opacity:1;transform:translateY(0)}
         }
 
         .code{
-            font-family:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",Georgia,"Times New Roman",serif;
-            font-size:clamp(84px,14vw,148px);
-            font-weight:500;
-            line-height:.85;
-            letter-spacing:6px;
-            color:#f2f2f2;
-            padding-left:4px;
+            font-size:clamp(88px,22vw,148px);
+            font-weight:200;
+            letter-spacing:-.06em;
+            line-height:1;
+            color:var(--fg);
+            user-select:none;
         }
-
-        .msg{
-            margin-top:28px;
-            font-size:15px;font-weight:500;
-            letter-spacing:2px;
-            color:#cfcfcf;
-        }
-
-        .sub{
-            margin-top:12px;
-            max-width:270px;
-            font-size:12.5px;line-height:1.9;
-            letter-spacing:.3px;
-            color:#666;
-        }
-
-        .back{
-            display:inline-flex;align-items:center;gap:8px;
-            margin-top:30px;
-            padding-bottom:4px;
-            font-size:11.5px;letter-spacing:2px;
-            color:#8a8a8a;
-            text-decoration:none;
-            border-bottom:1px solid #2e2e2e;
-            transition:color .2s,border-color .2s;
-        }
-        .back:hover{color:#eaeaea;border-color:#555}
-
-        .sep{
-            flex:0 0 auto;
-            width:1px;height:220px;
-            background:linear-gradient(180deg,#181818,#262626 50%,#181818);
-        }
-
-        /* ——— 右：播放器 ——— */
-        .right{flex:0 0 auto;width:100%;max-width:340px}
-
-        .card{
-            width:100%;
-            padding:40px 36px 36px;
-            background:#141414;
-            border:1px solid #222;
-            border-radius:10px;
-        }
+        .code span{color:var(--line)}
 
         h1{
-            font-family:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",Georgia,"Times New Roman",serif;
-            font-size:clamp(32px,8vw,40px);
-            font-weight:500;
-            letter-spacing:6px;
-            line-height:1;
-            color:#f2f2f2;
-            padding-left:4px; /* 平衡 letter-spacing 造成的视觉右偏 */
+            font-size:20px;
+            font-weight:600;
+            margin-top:8px;
+            letter-spacing:.01em;
         }
 
-        .rule{
-            width:32px;height:1px;
-            background:#2e2e2e;
-            margin:24px 0 30px;
+        .en{
+            font-size:12px;
+            letter-spacing:.18em;
+            text-transform:uppercase;
+            color:var(--muted);
+            margin-top:6px;
         }
 
-        .times{
-            display:flex;justify-content:space-between;
-            font-size:11px;
-            font-variant-numeric:tabular-nums;
-            letter-spacing:.5px;
-            color:#5a5a5a;
-            margin-bottom:10px;
+        hr{
+            border:0;
+            border-top:1px solid var(--line);
+            margin:32px 0;
         }
 
-        .track{
-            height:1px;
-            background:#262626;
-            margin-bottom:32px;
-            overflow:hidden;
+        p{
+            font-size:15px;
+            color:#3d3d3d;
+            margin-bottom:16px;
         }
-        .track i{
-            display:block;
-            height:100%;
-            width:0%;
-            background:#e0e0e0;
+        p.small{
+            font-size:14px;
+            color:var(--muted);
         }
 
+        blockquote{
+            font-size:15px;
+            color:#555;
+            padding-left:16px;
+            border-left:2px solid var(--line);
+            margin:24px 0;
+        }
+        blockquote footer{
+            font-size:13px;
+            color:var(--muted);
+            margin-top:6px;
+        }
+
+        ul{
+            list-style:none;
+            margin:24px 0 0;
+        }
+        li{margin-bottom:10px}
+        li::before{
+            content:"—";
+            color:var(--line);
+            margin-right:10px;
+        }
+        a{
+            color:var(--fg);
+            text-decoration:none;
+            border-bottom:1px solid var(--line);
+            padding-bottom:1px;
+            transition:border-color .2s ease,color .2s ease;
+        }
+        a:hover{
+            border-color:var(--fg);
+        }
+
+        .actions{
+            margin-top:36px;
+            display:flex;
+            flex-wrap:wrap;
+            gap:12px;
+        }
         .btn{
-            display:flex;align-items:center;justify-content:center;
-            gap:10px;
-            width:100%;height:50px;
-            background:transparent;
-            border:1px solid #2b2b2b;
-            border-radius:6px;
-            color:#eaeaea;
-            font-family:inherit;
-            font-size:13px;font-weight:500;
-            letter-spacing:4px;
-            padding-left:4px;
-            cursor:pointer;
-            transition:border-color .2s,background .2s,color .2s;
+            display:inline-block;
+            font-size:14px;
+            padding:10px 20px;
+            border:1px solid var(--line);
+            border-radius:999px;
+            text-decoration:none;
+            color:var(--fg);
+            transition:all .2s ease;
         }
-        .btn:hover:not(:disabled){
-            border-color:#444;
-            background:#181818;
-        }
-        .btn:active:not(:disabled){
-            background:#1c1c1c;
-        }
-        .btn:disabled{
-            cursor:default;
-            color:#666;
-            border-color:#242424;
+        .btn:hover{
+            border-color:var(--fg);
+            background:var(--fg);
+            color:var(--bg);
         }
 
-        .btn svg{
-            width:10px;height:10px;
-            flex-shrink:0;
-            margin-left:-2px;
-        }
-
-        /* ——— 响应式 ——— */
-        @media (max-width:780px){
-            body{padding:40px 22px}
-            .page{
-                flex-direction:column;
-                align-items:center;
-                justify-content:center;
-                gap:44px;
-            }
-            .left{text-align:center}
-            .code{font-size:clamp(76px,24vw,120px);letter-spacing:4px}
-            .sub{margin-left:auto;margin-right:auto}
-            .eyebrow{padding-left:0;padding-right:0}
-            .sep{display:none}
-            .right{max-width:340px}
+        .foot{
+            margin-top:48px;
+            font-size:12px;
+            color:var(--muted);
+            letter-spacing:.04em;
         }
     </style>
 </head>
 <body>
-<main class="page">
 
-    <!-- 左：404 信息 -->
-    <section class="left">
-        <div class="eyebrow">Error · 404</div>
-        <div class="code">404</div>
-        <p class="msg">页面走丢了</p>
-        <p class="sub">你要找的内容不在这里。不如先听一首歌，等晴天再出发。</p>
-        <a class="back" href="/">返回首页 →</a>
-    </section>
+<main>
+    <div class="code">4<span>0</span>4</div>
 
-    <div class="sep" aria-hidden="true"></div>
+    <h1>你要找的页面，不在这里。</h1>
+    <div class="en">Page Not Found</div>
 
-    <!-- 右：播放器 -->
-    <section class="right">
-        <div class="card">
-            <h1>晴天</h1>
-            <div class="rule"></div>
+    <hr>
 
-            <div class="times">
-                <span id="cur">0:00</span>
-                <span id="dur">0:47</span>
-            </div>
-            <div class="track"><i id="fill"></i></div>
+    <p>它可能被移动了，被重命名了，被删除了，或者——它从来就没有存在过。</p>
 
-            <button class="btn" id="btn">
-                <svg viewBox="0 0 10 10" fill="currentColor" aria-hidden="true">
-                    <path d="M2 1v8l7-4z"/>
-                </svg>
-                <span id="lbl">播放</span>
-            </button>
-        </div>
-    </section>
+    <p class="small">
+        我们翻遍了每一个目录、每一条路由、每一层缓存，
+        也没有找到你刚才点击的那个地址。
+    </p>
 
+    <blockquote>
+        地图上有些空白，不是因为无人抵达，<br>
+        而是因为那里本就没有路。
+        <footer>—— 大概是某个迷路的人说的</footer>
+    </blockquote>
+
+    <p>不过没关系，迷路本身也是一种抵达。既然来了，不妨试试这几条确定存在的路：</p>
+
+    <ul>
+        <li><a href="/">回到首页</a>，从头开始</li>
+        <li><a href="javascript:history.back()">原路返回</a>，就当什么都没发生</li>
+    </ul>
+
+    <div class="actions">
+        <a class="btn" href="/">← 返回首页</a>
+        <a class="btn" href="javascript:history.back()">返回上一页</a>
+    </div>
+
+    <p class="foot">
+        错误代码 404 · 请求的资源已不存在于这个地址<br>
+        Error 404 · The resource you requested could not be found
+    </p>
 </main>
 
-<script>
-    !function(){
-        const btn  = document.getElementById('btn');
-        const lbl  = document.getElementById('lbl');
-        const cur  = document.getElementById('cur');
-        const dur  = document.getElementById('dur');
-        const fill = document.getElementById('fill');
-
-        // 音符序列: [midi, 时值倍数]（0 为休止）
-        const S=[[64,1],[62,1],[65,1],[64,1],[60,1],[67,1],[71,1],[60,1],[71,1],[67,1],[60,1],[60,1],[69,1],[69,1],[69,1],[67,1],[67,1],[67,1],[65,1],[64,1],[62,1],[64,1],[65,1],[64,1],[76,1],[77,1],[67,1],[64,1],[67,1],[71,1],[62,1],[71,1],[60,1],[60,1.5],[60,1],[60,1],[67,1],[67,1],[69,1],[67,1],[65,1],[62,1],[64,1],[65,1],[67,1],[69,1],[60,1.5],[69,1],[71,1],[71,1],[64,1],[62,1],[65,1],[64,1],[60,1],[67,1],[71,1],[60,1],[71,1],[67,1],[60,1],[60,1],[69,1],[69,1],[69,1],[67,1],[67,1],[67,1],[65,1],[64,1],[62,1],[64,1],[65,1],[64,1.5],[76,1],[77,1],[67,1],[64,1],[64,1],[67,1],[71,1],[62,1],[71,1],[60,1],[60,1.5],[60,1],[60,1],[60,1],[67,1],[67,1],[69,1],[67,1],[65,1],[69,1],[71,1],[60,1],[62,1],[64,1],[62,1],[0,1],[0,1],[67,1],[64,1],[60,1.5]];
-
-        const BEAT  = 60/140;              // 140 BPM
-        const TOTAL = S.reduce((a,[,d]) => a+d, 0) * BEAT;
-
-        function fmt(s){
-            const m = Math.floor(s/60);
-            const ss = Math.floor(s%60).toString().padStart(2,'0');
-            return m + ':' + ss;
-        }
-        dur.textContent = fmt(TOTAL);
-
-        // —— 音频 ——
-        let ac, master, dry, wet, wave;
-        let playing = false, rafId = 0, t0 = 0;
-
-        function buildGraph(){
-            if(ac) return;
-            ac = new (window.AudioContext || window.webkitAudioContext)();
-
-            master = ac.createGain();
-            master.gain.value = 0.3;
-
-            const comp = ac.createDynamicsCompressor();
-            comp.threshold.value = -16;
-            comp.knee.value      = 12;
-            comp.ratio.value     = 4;
-            comp.attack.value    = 0.004;
-            comp.release.value   = 0.25;
-
-            const len = Math.floor(ac.sampleRate * 2.0);
-            const ir  = ac.createBuffer(2, len, ac.sampleRate);
-            for(let ch = 0; ch < 2; ch++){
-                const d = ir.getChannelData(ch);
-                for(let i = 0; i < len; i++)
-                    d[i] = (Math.random()*2-1) * Math.pow(1 - i/len, 3);
-            }
-            const reverb = ac.createConvolver();
-            reverb.buffer = ir;
-            wet = ac.createGain(); wet.gain.value = 0.2;
-            dry = ac.createGain(); dry.gain.value = 0.85;
-
-            reverb.connect(wet).connect(master);
-            dry.connect(master);
-            master.connect(comp).connect(ac.destination);
-        }
-
-        function getWave(){
-            if(wave) return wave;
-            const N = 9;
-            const real = new Float32Array(N), imag = new Float32Array(N);
-            const h = [0,1,0.55,0.32,0.2,0.12,0.08,0.05,0.03];
-            for(let i = 1; i < N; i++) imag[i] = h[i];
-            wave = ac.createPeriodicWave(real, imag);
-            return wave;
-        }
-
-        function piano(t, m, d){
-            if(m === 0) return;
-            const f = 440 * Math.pow(2, (m-69)/12);
-
-            const out = ac.createGain();
-            const pan = ac.createStereoPanner();
-            pan.pan.value = Math.max(-0.4, Math.min(0.4, (m-68)/24));
-
-            const o1 = ac.createOscillator();
-            o1.setPeriodicWave(getWave());
-            o1.frequency.value = f;
-
-            const o2 = ac.createOscillator();
-            o2.type = 'sine';
-            o2.frequency.value = f * 2.003;
-            const g2 = ac.createGain();
-            g2.gain.value = 0.1;
-
-            o1.connect(out);
-            o2.connect(g2).connect(out);
-            out.connect(pan);
-            pan.connect(dry);
-            pan.connect(wet);
-
-            const decay      = Math.max(0.5, Math.min(3.0, 1.6 * Math.pow(2, (69-m)/24)));
-            const holdEnd    = t + Math.max(d, 0.08);
-            const releaseEnd = holdEnd + decay;
-
-            const g = out.gain;
-            g.setValueAtTime(0, t);
-            g.linearRampToValueAtTime(0.85, t + 0.006);
-            g.exponentialRampToValueAtTime(0.08, holdEnd);
-            g.exponentialRampToValueAtTime(0.0001, releaseEnd);
-
-            o1.start(t); o2.start(t);
-            o1.stop(releaseEnd + 0.05);
-            o2.stop(releaseEnd + 0.05);
-
-            o1.onended = () => {
-                try { pan.disconnect(); out.disconnect(); g2.disconnect(); } catch(e){}
-            };
-        }
-
-        // —— 进度 ——
-        function frame(){
-            const p = Math.max(0, Math.min(1, (ac.currentTime - t0) / TOTAL));
-            fill.style.width = (p*100) + '%';
-            cur.textContent  = fmt(p * TOTAL);
-            if(playing) rafId = requestAnimationFrame(frame);
-        }
-
-        function reset(){
-            playing = false;
-            cancelAnimationFrame(rafId);
-            btn.disabled = false;
-            lbl.textContent = '播放';
-            cur.textContent = '0:00';
-            fill.style.width = '0%';
-        }
-
-        btn.onclick = async () => {
-            if(playing) return;
-            playing = true;
-            btn.disabled = true;
-            lbl.textContent = '演奏中';
-
-            buildGraph();
-            if(ac.state === 'suspended') await ac.resume();
-
-            t0 = ac.currentTime + 0.08;
-            let c = t0;
-            for(const [m,d] of S){
-                piano(c, m, BEAT*d);
-                c += BEAT*d;
-            }
-
-            cancelAnimationFrame(rafId);
-            frame();
-            setTimeout(reset, (c - ac.currentTime)*1000 + 600);
-        };
-    }();
-</script>
 </body>
 </html>

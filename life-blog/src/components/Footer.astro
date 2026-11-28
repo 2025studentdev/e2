@@ -3,9 +3,13 @@ const year = new Date().getFullYear();
 ---
 <footer class="mt-20 border-t border-[var(--divider)]">
     <div
-            class="mx-auto flex max-w-3xl items-center justify-between px-6 py-8 font-mono text-xs text-[var(--fg-muted)]"
+            class="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-6 py-8 font-mono text-xs text-[var(--fg-muted)]"
     >
         <p>© {year} e2147dev</p>
-        <p>Powered by Astro</p>
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <a href="mailto:dev@e-2.top" class="transition-opacity hover:opacity-70">联系</a>
+            <a href="https://status.101229.xyz" target="_blank" rel="noopener noreferrer" class="transition-opacity hover:opacity-70">状态</a>
+            <p>Powered by Astro</p>
+        </div>
     </div>
 </footer>
