@@ -3,182 +3,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>404 · 页面走丢了</title>
+    <title>404 - 页面未找到</title>
     <style>
-        :root{
-            --fg:#1a1a1a;
-            --muted:#8a8a8a;
-            --line:#e6e6e6;
-            --bg:#fdfdfc;
+        body {
+            background-color: #FFFFFF;
+            color: #000000;
+            font-family: system-ui, -apple-system, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
         }
-        *{margin:0;padding:0;box-sizing:border-box}
-        html,body{height:100%}
-        body{
-            background:var(--bg);
-            color:var(--fg);
-            font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-            -webkit-font-smoothing:antialiased;
-            display:flex;
-            align-items:center;
-            justify-content:center;
-            padding:48px 24px;
-            line-height:1.8;
+        h1 {
+            font-size: 3rem;
+            margin: 0 0 10px 0;
         }
-        main{
-            max-width:560px;
-            width:100%;
-            animation:rise .7s cubic-bezier(.2,.8,.2,1) both;
+        p {
+            font-size: 1rem;
+            margin: 0 0 20px 0;
         }
-        @keyframes rise{
-            from{opacity:0;transform:translateY(14px)}
-            to{opacity:1;transform:translateY(0)}
+        a {
+            color: #000000;
+            text-decoration: none;
+            border: 1px solid #000000;
+            padding: 8px 16px;
+            border-radius: 4px;
         }
-
-        .code{
-            font-size:clamp(88px,22vw,148px);
-            font-weight:200;
-            letter-spacing:-.06em;
-            line-height:1;
-            color:var(--fg);
-            user-select:none;
-        }
-        .code span{color:var(--line)}
-
-        h1{
-            font-size:20px;
-            font-weight:600;
-            margin-top:8px;
-            letter-spacing:.01em;
-        }
-
-        .en{
-            font-size:12px;
-            letter-spacing:.18em;
-            text-transform:uppercase;
-            color:var(--muted);
-            margin-top:6px;
-        }
-
-        hr{
-            border:0;
-            border-top:1px solid var(--line);
-            margin:32px 0;
-        }
-
-        p{
-            font-size:15px;
-            color:#3d3d3d;
-            margin-bottom:16px;
-        }
-        p.small{
-            font-size:14px;
-            color:var(--muted);
-        }
-
-        blockquote{
-            font-size:15px;
-            color:#555;
-            padding-left:16px;
-            border-left:2px solid var(--line);
-            margin:24px 0;
-        }
-        blockquote footer{
-            font-size:13px;
-            color:var(--muted);
-            margin-top:6px;
-        }
-
-        ul{
-            list-style:none;
-            margin:24px 0 0;
-        }
-        li{margin-bottom:10px}
-        li::before{
-            content:"—";
-            color:var(--line);
-            margin-right:10px;
-        }
-        a{
-            color:var(--fg);
-            text-decoration:none;
-            border-bottom:1px solid var(--line);
-            padding-bottom:1px;
-            transition:border-color .2s ease,color .2s ease;
-        }
-        a:hover{
-            border-color:var(--fg);
-        }
-
-        .actions{
-            margin-top:36px;
-            display:flex;
-            flex-wrap:wrap;
-            gap:12px;
-        }
-        .btn{
-            display:inline-block;
-            font-size:14px;
-            padding:10px 20px;
-            border:1px solid var(--line);
-            border-radius:999px;
-            text-decoration:none;
-            color:var(--fg);
-            transition:all .2s ease;
-        }
-        .btn:hover{
-            border-color:var(--fg);
-            background:var(--fg);
-            color:var(--bg);
-        }
-
-        .foot{
-            margin-top:48px;
-            font-size:12px;
-            color:var(--muted);
-            letter-spacing:.04em;
+        a:hover {
+            background-color: #F5F5F5;
         }
     </style>
 </head>
 <body>
-
-<main>
-    <div class="code">4<span>0</span>4</div>
-
-    <h1>你要找的页面，不在这里。</h1>
-    <div class="en">Page Not Found</div>
-
-    <hr>
-
-    <p>它可能被移动了，被重命名了，被删除了，或者——它从来就没有存在过。</p>
-
-    <p class="small">
-        我们翻遍了每一个目录、每一条路由、每一层缓存，
-        也没有找到你刚才点击的那个地址。
-    </p>
-
-    <blockquote>
-        地图上有些空白，不是因为无人抵达，<br>
-        而是因为那里本就没有路。
-        <footer>—— 大概是某个迷路的人说的</footer>
-    </blockquote>
-
-    <p>不过没关系，迷路本身也是一种抵达。既然来了，不妨试试这几条确定存在的路：</p>
-
-    <ul>
-        <li><a href="/">回到首页</a>，从头开始</li>
-        <li><a href="javascript:history.back()">原路返回</a>，就当什么都没发生</li>
-    </ul>
-
-    <div class="actions">
-        <a class="btn" href="/">← 返回首页</a>
-        <a class="btn" href="javascript:history.back()">返回上一页</a>
-    </div>
-
-    <p class="foot">
-        错误代码 404 · 请求的资源已不存在于这个地址<br>
-        Error 404 · The resource you requested could not be found
-    </p>
-</main>
-
+<h1>404</h1>
+<p>抱歉，您访问的页面不存在。</p>
+<a href="/">返回首页</a>
 </body>
 </html>
