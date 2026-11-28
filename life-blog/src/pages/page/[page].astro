@@ -10,6 +10,7 @@ interface Props {
     currentPage: number;
     totalPages: number;
     totalPosts: number;
+    [key: string]: unknown; // 👈 满足 Astro GetStaticPaths 要求的索引签名
 }
 
 export const getStaticPaths: GetStaticPaths = async () => {
@@ -35,7 +36,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
     return paths;
 };
 
-const { posts, currentPage, totalPages, totalPosts } = Astro.props;
+const { posts, currentPage, totalPages, totalPosts } = Astro.props as Props;
 
 const prevHref = currentPage === 2 ? '/' : `/page/${currentPage - 1}`;
 const nextHref = currentPage < totalPages ? `/page/${currentPage + 1}` : null;
@@ -61,7 +62,7 @@ const formatDate = (d: Date) =>
             {posts.map((post) => (
                     <li>
                         <a
-                                href={`/${post.id}`}
+                                href={`/posts/${post.id}`}
                                 class="group -ml-4 block border-l-[3px] border-transparent py-6 pl-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-500"
                         >
                             <div class="flex items-baseline justify-between gap-4">
