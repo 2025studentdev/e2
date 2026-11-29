@@ -106,6 +106,11 @@ export const games: GameEntry[] = [
         name: '调色盘',
         description: '调色盘',
     },
+    {
+        slug: 'calculator',
+        name: '计算器',
+        description: '计算器',
+    },
 
 
 

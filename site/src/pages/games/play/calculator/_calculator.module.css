@@ -1,0 +1,123 @@
+.page {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 16px;
+    box-sizing: border-box;
+    background-color: #eef0f4;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue',
+    'PingFang SC', 'Microsoft YaHei', Arial, sans-serif;
+}
+
+.calculator {
+    width: 340px;
+    max-width: 100%;
+    padding: 22px 18px 26px;
+    box-sizing: border-box;
+    background-color: #0a0a0a;
+    border-radius: 44px;
+    box-shadow:
+            0 1px 0 rgba(255, 255, 255, 0.08) inset,
+            0 24px 48px -16px rgba(15, 18, 25, 0.55),
+            0 2px 6px rgba(15, 18, 25, 0.12);
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.display {
+    min-height: 92px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 12px 10px 6px;
+    overflow: hidden;
+}
+
+.displayValue {
+    color: #ffffff;
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+    transition: font-size 120ms ease;
+}
+
+.pad {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.key {
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: #333333;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 1.75rem;
+    font-weight: 400;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+            background-color 120ms ease,
+            transform 90ms ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.key:active {
+    background-color: #5c5c5c;
+    transform: scale(0.955);
+}
+
+.key:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+}
+
+.keyLight {
+    background-color: #a5a5a5;
+    color: #0a0a0a;
+    font-size: 1.6rem;
+}
+
+.keyLight:active {
+    background-color: #cfcfcf;
+}
+
+.keyOrange {
+    background-color: #ff9f0a;
+    font-size: 1.95rem;
+}
+
+.keyOrange:active {
+    background-color: #ffbc57;
+}
+
+.keyActive {
+    background-color: #ffffff;
+    color: #ff9f0a;
+}
+
+.keyActive:active {
+    background-color: #f2f2f2;
+}
+
+.keyZero {
+    grid-column: span 2;
+    aspect-ratio: auto;
+    justify-content: flex-start;
+    padding-left: 30px;
+    border-radius: 999px;
+}
