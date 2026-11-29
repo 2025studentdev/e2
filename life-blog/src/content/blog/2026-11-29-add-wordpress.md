@@ -13,3 +13,4 @@ tags: ["博客", "WordPress", "Astro"]
 不过我的 Astro 静态博客也会继续更新。WordPress 这边更适合放实时更新的轻量内容；Astro 那边才是完整的形态，因为所有正式文章都在 GitHub 上，数据更可控。
 
 就这样吧。
+
