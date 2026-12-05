@@ -1,19 +1,21 @@
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
-
 import react from '@astrojs/react';
 
 export default defineConfig({
-  markdown: {
-      // Sätteri 是 Astro 7 默认渲染器；此处仅指定 Shiki 主题
-      shikiConfig: {
-          theme: 'github-light',
-      },
-  },
+    site: 'https://101229.xyz',
+    base: '/',
+    trailingSlash: 'ignore',
 
-  vite: {
-      plugins: [tailwindcss()],
-  },
+    markdown: {
+        shikiConfig: {
+            theme: 'github-light',
+        },
+    },
 
-  integrations: [react()],
+    vite: {
+        plugins: [tailwindcss()],
+    },
+
+    integrations: [react()],
 });
