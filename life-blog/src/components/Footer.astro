@@ -11,9 +11,17 @@ const buildTime = formatBuildTime(new Date());
 
 <footer class="mt-20 border-t border-(--divider)">
     <div
-            class="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-6 py-8 font-mono text-xs text-(--fg-muted)"
+            class="mx-auto flex max-w-3xl flex-col gap-3 px-6 py-8 font-mono text-xs text-(--fg-muted) sm:flex-row sm:items-center sm:justify-between sm:gap-4"
     >
-        <p>© {year} e2147dev</p>
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <p>© {year} e2147dev</p>
+            <a
+                    href="https://creativecommons.org/licenses/by-nc-sa/4.0/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="transition-opacity hover:opacity-70"
+            >CC BY-NC-SA 4.0</a>
+        </div>
         <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
             <a href="mailto:now@e-2.top" class="transition-opacity hover:opacity-70">联系</a>
             <a href="https://status.101229.xyz" target="_blank" rel="noopener noreferrer" class="transition-opacity hover:opacity-70">状态</a>
