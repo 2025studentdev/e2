@@ -1,0 +1,366 @@
+.zipper {
+    --line: #e6e6e6;
+    --line-strong: #cfcfcf;
+    --text: #111111;
+    --muted: #6b6b6b;
+    --faint: #9a9a9a;
+    --error: #b42318;
+
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 56px 24px 120px;
+    color: var(--text);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+.zipper *,
+.zipper *::before,
+.zipper *::after {
+    box-sizing: border-box;
+}
+
+.zipper__head {
+    margin-bottom: 32px;
+}
+
+.zipper__title {
+    margin: 0 0 8px;
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.zipper__subtitle {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.zipper__dropzone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 168px;
+    padding: 32px 24px;
+    border: 1px dashed var(--line-strong);
+    border-radius: 12px;
+    background-color: #fafafa;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.zipper__dropzone:hover,
+.zipper__dropzone:focus-visible,
+.zipper__dropzone[data-dragging="true"] {
+    background-color: #f3f3f3;
+    border-color: #b0b0b0;
+    outline: none;
+}
+
+.zipper__dropzone-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.zipper__dropzone-hint {
+    margin: 0;
+    color: var(--faint);
+    font-size: 13px;
+}
+
+.zipper__input {
+    display: none;
+}
+
+.zipper__controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    margin-top: 28px;
+}
+
+.z-field__label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.z-field__value {
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+}
+
+.z-field__hint {
+    margin: 10px 0 0;
+    color: var(--faint);
+    font-size: 12px;
+}
+
+.z-segmented {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background-color: #ffffff;
+}
+
+.z-segmented button {
+    appearance: none;
+    border: 0;
+    border-radius: 6px;
+    padding: 6px 12px;
+    background-color: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.z-segmented button:hover {
+    color: var(--text);
+}
+
+.z-segmented button[data-active="true"] {
+    background-color: #111111;
+    color: #ffffff;
+}
+
+.z-range {
+    appearance: none;
+    width: 100%;
+    height: 4px;
+    border-radius: 2px;
+    background-color: #ebebeb;
+    outline: none;
+    cursor: pointer;
+}
+
+.z-range::-webkit-slider-thumb {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border: 0;
+    border-radius: 50%;
+    background-color: #111111;
+    cursor: pointer;
+}
+
+.z-range::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border: 0;
+    border-radius: 50%;
+    background-color: #111111;
+    cursor: pointer;
+}
+
+.zipper__list {
+    margin-top: 48px;
+}
+
+.zipper__list-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 8px;
+}
+
+.zipper__summary {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.zipper__sizes {
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+}
+
+.zipper__actions {
+    display: flex;
+    gap: 8px;
+}
+
+.z-jobs {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-bottom: 1px solid var(--line);
+}
+
+.z-job {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+}
+
+.z-job__thumb {
+    flex: none;
+    width: 52px;
+    height: 52px;
+    border-radius: 8px;
+    object-fit: cover;
+    background-color: #f4f4f4;
+}
+
+.z-job__main {
+    flex: 1;
+    min-width: 0;
+}
+
+.z-job__name {
+    margin: 0;
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.z-job__meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.z-job__arrow {
+    color: var(--faint);
+}
+
+.z-job__ratio {
+    color: var(--text);
+}
+
+.z-job__note {
+    color: var(--faint);
+}
+
+.z-job__error {
+    color: var(--error);
+}
+
+.z-job__action {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+}
+
+.z-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 16px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.z-btn:hover {
+    background-color: #f5f5f5;
+}
+
+.z-btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+    background-color: #ffffff;
+}
+
+.z-btn--sm {
+    padding: 7px 12px;
+    font-size: 12px;
+}
+
+.z-btn--primary {
+    border-color: #111111;
+    background-color: #111111;
+    color: #ffffff;
+}
+
+.z-btn--primary:hover {
+    border-color: #333333;
+    background-color: #333333;
+}
+
+.z-btn--primary:disabled {
+    background-color: #111111;
+}
+
+.z-btn--ghost {
+    border-color: transparent;
+    color: var(--faint);
+}
+
+.z-btn--ghost:hover {
+    border-color: var(--line);
+    color: var(--text);
+    background-color: #ffffff;
+}
+
+.z-spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--line);
+    border-top-color: #111111;
+    border-radius: 50%;
+    animation: z-spin 0.7s linear infinite;
+}
+
+@keyframes z-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 600px) {
+    .zipper {
+        padding: 32px 16px 80px;
+    }
+
+    .zipper__controls {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .z-job {
+        flex-wrap: wrap;
+    }
+
+    .z-job__action {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
